@@ -1,6 +1,6 @@
 {
     "name": "krafty-sprouts/zenith",
-    "description": "Zenith — a simple list-shaped theme for Teme CMS",
+    "description": "Zenith, a bright and friendly theme for Teme: one large story, then a simple list",
     "type": "teme-theme",
     "license": "MIT",
     "authors": [
@@ -9,6 +9,9 @@
             "homepage": "https://kraftysprouts.com"
         }
     ],
+    "support": {
+        "issues": "https://github.com/Krafty-Sprouts-Media-LLC/zenith/issues"
+    },
     "require": {
         "php": "^8.4"
     }

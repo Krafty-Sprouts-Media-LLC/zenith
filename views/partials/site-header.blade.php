@@ -1,6 +1,6 @@
 {{--
-    Sticky header: mark + name, primary menu, search.
-    Wide nav and narrow <details> — CSS chooses; no script.
+    Sticky header: logo or name, primary menu, search.
+    Wide nav and narrow <details>: CSS chooses, with no script of the theme's.
     @since 0.2.0
 --}}
 <header class="site-header">
@@ -15,15 +15,13 @@
             <x-teme::navigation slot="primary" :label="__('Primary')" />
         </div>
 
-        <div class="header-tools">
-            @include('theme::partials.search-form', ['id' => 'search-wide', 'value' => ''])
-        </div>
+        <x-teme::search-overlay id="search-wide" class="search search-wide" />
 
         <details class="nav-narrow">
             <summary>{{ __('Menu') }}</summary>
             <div class="nav-narrow-body">
+                <x-teme::search-overlay id="search-narrow" class="search" />
                 <x-teme::navigation slot="primary" :label="__('Primary')" />
-                @include('theme::partials.search-form', ['id' => 'search-narrow', 'value' => ''])
             </div>
         </details>
     </div>

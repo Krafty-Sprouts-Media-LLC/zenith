@@ -5,6 +5,30 @@ All notable changes to this theme are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 27/12/2026
+
+The first release with every kind of page.
+
+### Added
+
+- Articles: the picture beside the title, the writers with their pictures or initials, a share button, tags, an author box, related stories and comments.
+- Pages for categories, tags, dates, writers, search, plain pages, password-protected items, later pages of comments, comment replies, errors and addresses with nothing at them.
+- A soft colour for every category, picked from its name, on its badge and on top of its page.
+- The Outfit and Nunito fonts, served from the site itself.
+- Places for the site's own content: beside articles and lists, after the article, and two ad places.
+- Settings: colour scheme, the site's brand colour, the featured image's place, and what an article shows.
+- The site's logo in the header, search suggestions, menus with sub-items, and a light, dark or system switch in the footer.
+- Spanish, French, German and Brazilian Portuguese.
+
+### Changed
+
+- The lead story runs across the front page, and the list takes the whole width when nothing is beside it.
+- Zenith now needs Teme 1.23 or later. It runs on Teme 2, 3 and 4 too.
+
+### Fixed
+
+- Links to a story's writer and category can be clicked in the list.
+
 ## [0.3.1] - 23/11/2026
 
 ### Changed

@@ -1,51 +1,50 @@
-# Zenith — agent notes
+# Zenith: agent notes
 
-Standalone Teme theme package (`krafty-sprouts/zenith`, code `zenith`). Parent workshop rules: `../../AGENTS.md`.
+A Teme theme package (`krafty-sprouts/zenith`, code `zenith`). The workshop's rules are in `../../AGENTS.md`.
 
-## What this package is
+One large story, then a simple list. The look comes from static prototypes, listed in `SOURCE.md`; they are reference only and are not in this repository.
 
-Simple list-shaped theme for Teme. **0.3.0** has layout shell, CSS, and the `latest` list feed. Article / archive skins still to come. Follow the README roadmap, one slice per change, bump `version` + `CHANGELOG.md` each time.
+## Where things are
 
-After editing `assets/css/theme.css`, copy into a new `public/build/assets/theme-<version>.css` and point `public/build/manifest.json` at it (cache bust).
-
-HTML prototypes (read-only reference, not shipped):
-
-- See `SOURCE.md` for paths.
-
-## Package facts
-
-| | |
+| Path | What |
 |---|---|
-| Manifest | `teme-theme.json` |
-| Code | `zenith` (folder name must match) |
-| Version | keep in sync with `CHANGELOG.md` |
-| Requires | Teme `>=1.3.2 <2.0` |
-| Remote | https://github.com/Krafty-Sprouts-Media-LLC/zenith.git |
+| `teme-theme.json` | The manifest: version, colours, fonts, menus, regions, settings |
+| `views/templates/` | One file for each kind of page |
+| `views/partials/` | The pieces. Each opens with a comment saying what it is given. `card` draws a story in all its sizes, `feed` a list with the sidebar |
+| `assets/css/theme.css` | The stylesheet's source, in `@layer teme.theme` |
+| `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
+| `public/fonts/` | Outfit and Nunito, with their licences |
+| `lang/` | The words Teme doesn't translate itself. A new word goes in all four files |
+| `tests/` | The checks below. They never ship |
 
 ## Rules
 
-1. **Only this folder.** Never edit another workshop package or Teme core (`balafama/` outside `workshop/`) unless the person asks.
-2. **Contracts / theme reference only.** View data and `<x-teme::*>` from `docs/reference/theme.md`. Never `App\…`.
-3. **No CDN Tailwind or Alpine** in templates. CSS goes in `assets/css/theme.css` under `@layer teme.theme` when that slice lands. Prefer `<details>` for mobile nav, not JavaScript.
-4. **Version every change** that is not pure docs: bump `teme-theme.json` → `version`, add a `CHANGELOG.md` heading dated `dd/MM/yyyy`.
-5. **Git:** this directory is its own repository. Commit here; never from the parent Teme site. `workshop/` is excluded from Teme’s git.
-6. **`.env`:** ask the person to set `TEME_THEME_PATHS`; do not edit `balafama/.env`.
-7. **File headers:** every PHP file gets the package header (`@package krafty-sprouts/zenith`, `@since`, `@license MIT`). Blade files open with a short `{{-- … --}}` purpose comment.
+1. **Only this folder.** Never edit another package or Teme itself.
+2. **Only what Teme gives a theme:** the view data and `<x-teme::…>` components in `docs/reference/theme.md`. Never `App\…`; `tests/browser/preview.php` is the one exception, and it never ships.
+3. **No Tailwind, no Alpine, no script.** The narrow menu is a `<details>`.
+4. **Every colour is a token in `teme-theme.json`,** light and dark. The stylesheet names none.
+5. **Every printed word goes through `__()`.**
+6. **Never commit a site's articles, people or pictures.** The screenshots use made-up stories and drawn pictures.
+7. **Every change that isn't documentation is a new version:** `teme-theme.json` and a `CHANGELOG.md` heading dated `dd/mm/yyyy`.
+8. **A release waits for the owner's yes.** Pushing a version tag is the release. Never move or delete a tag.
 
-## Check before calling a slice done
+A badge's colour comes from its category's name (`partials/kicker`), so it needs no setting and stays the same on every page. Two categories may share one of the four colours.
 
-From the Teme site root (`balafama/`):
+## Check
 
 ```bash
-php artisan teme:theme:check zenith
+node build.mjs            # after any change to the stylesheet
+node tests/version.mjs    # one version, its changelog, the size budget
 ```
 
-Fix every error. Then activate under Themes only when the person asks.
+From `balafama/`: `TEME_THEME_PATHS=workshop/themes/zenith php artisan teme:theme:check zenith`.
 
-## Handbook (read before coding)
+Then every kind of page, with balafama's content and nothing saved to it. Start the preview, and stop it when done:
 
-1. `docs/guides/developers/start/first-theme.md`
-2. `docs/guides/developers/concepts/manifest.md`
-3. `docs/guides/developers/rules/plugins-and-themes.md`
-4. `docs/reference/theme.md` and `docs/reference/theme-manifest.md`
-5. `docs/guides/developers/themes/regions.md` (when adding regions)
+```bash
+TEME_ROOT=C:/Users/kings/Herd/balafama php -S 127.0.0.1:8196 tests/browser/preview.php
+node tests/browser/sweep.mjs            # every page, four widths, light and dark
+node tests/browser/screenshots.mjs      # screenshots/ and icon.png again, when the look changes
+```
+
+Look at the changed pages yourself too: the sweep can't see ugly.

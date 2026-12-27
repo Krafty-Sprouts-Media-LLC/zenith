@@ -2,35 +2,86 @@
     "manifest": 1,
     "code": "zenith",
     "name": "Zenith",
-    "version": "0.3.1",
-    "description": "A simple list-shaped theme for Teme.",
+    "version": "0.4.0",
+    "description": "A bright, friendly theme for blogs and magazines: one large story, then a simple list, with a soft colour for every category.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
     "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/zenith",
     "license": "MIT",
+    "icon": "icon.png",
+    "screenshot": "screenshots/front.png",
+    "screenshots": [
+        { "path": "screenshots/front.png", "caption": "The front page: the lead story, then the list" },
+        { "path": "screenshots/article.png", "caption": "An article: its picture beside its title" },
+        { "path": "screenshots/category.png", "caption": "A category, in its own soft colour" },
+        { "path": "screenshots/dark.png", "caption": "The dark scheme" },
+        { "path": "screenshots/phone.png", "caption": "The front page on a phone" }
+    ],
     "requires": {
-        "teme": ">=1.3.2 <2.0"
+        "teme": ">=1.23.0 <2.0"
     },
     "title_separator": "—",
     "per_page": 10,
+    "breadcrumbs": true,
     "layout": {
-        "content": 720,
+        "content": 760,
         "wide": 1280,
         "full": null
     },
     "images": {
-        "content": "(min-width: 48rem) 720px, 100vw",
+        "content": "(min-width: 52rem) 800px, 100vw",
         "wide": "(min-width: 80rem) 1280px, 100vw",
-        "feature": "(min-width: 64rem) 560px, 100vw",
-        "lead": "(min-width: 64rem) 720px, 100vw",
-        "card": "(min-width: 40rem) 33vw, 100vw",
-        "thumb": "(min-width: 40rem) 224px, 100vw"
+        "feature": "(min-width: 80rem) 600px, (min-width: 60rem) 46vw, 100vw",
+        "lead": "(min-width: 80rem) 720px, (min-width: 60rem) 56vw, 100vw",
+        "card": "(min-width: 40rem) 31vw, 100vw",
+        "thumb": "(min-width: 80rem) 400px, (min-width: 40rem) 32vw, 100vw",
+        "mini": "80px",
+        "avatar": "112px",
+        "logo": "200px"
     },
+    "fonts": [
+        {
+            "family": "Outfit",
+            "file": "fonts/outfit-latin-wght-normal.woff2",
+            "weight": "100 900",
+            "style": "normal",
+            "preload": true,
+            "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+            "family": "Outfit",
+            "file": "fonts/outfit-latin-ext-wght-normal.woff2",
+            "weight": "100 900",
+            "style": "normal",
+            "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+        },
+        {
+            "family": "Nunito",
+            "file": "fonts/nunito-latin-wght-normal.woff2",
+            "weight": "200 1000",
+            "style": "normal",
+            "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        },
+        {
+            "family": "Nunito",
+            "file": "fonts/nunito-latin-ext-wght-normal.woff2",
+            "weight": "200 1000",
+            "style": "normal",
+            "unicode_range": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+        },
+        {
+            "family": "Nunito",
+            "file": "fonts/nunito-latin-wght-italic.woff2",
+            "weight": "200 1000",
+            "style": "italic",
+            "unicode_range": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+        }
+    ],
     "tokens": {
         "base": "#ffffff",
-        "contrast": "#1e293b",
-        "muted": "#64748b",
-        "rule": "#f1f5f9",
+        "contrast": "#0f172a",
+        "muted": "#5b6b82",
+        "rule": "#e8edf3",
         "accent": "#4f46e5",
         "on-accent": "#ffffff",
         "font-body": "Nunito, ui-rounded, system-ui, -apple-system, Segoe UI, sans-serif",
@@ -39,16 +90,99 @@
     },
     "tokens_dark": {
         "base": "#0f172a",
-        "contrast": "#e2e8f0",
-        "muted": "#94a3b8",
-        "rule": "#1e293b",
-        "accent": "#818cf8",
+        "contrast": "#e8edf5",
+        "muted": "#9fb0c6",
+        "rule": "#25324a",
+        "accent": "#a5a8fc",
         "on-accent": "#0f172a"
+    },
+    "custom_tokens": {
+        "text": "#334155",
+        "tint": "#f8fafc",
+        "edge": "#7b8aa1",
+        "wrong": "#b91c1c",
+        "shade": "#0f172a59",
+        "mark-from": "#6366f1",
+        "mark-to": "#a855f7",
+        "footer": "#0f172a",
+        "footer-rule": "#1e293b",
+        "on-footer": "#ffffff",
+        "footer-soft": "#b6c2d3",
+        "badge-1": "#ecfdf5",
+        "on-badge-1": "#047857",
+        "badge-2": "#fff7ed",
+        "on-badge-2": "#c2410c",
+        "badge-3": "#eff6ff",
+        "on-badge-3": "#1d4ed8",
+        "badge-4": "#fdf4ff",
+        "on-badge-4": "#a21caf"
+    },
+    "custom_tokens_dark": {
+        "text": "#cbd5e1",
+        "tint": "#17223a",
+        "edge": "#71829c",
+        "wrong": "#fca5a5",
+        "shade": "#00000080",
+        "footer": "#0a101f",
+        "footer-rule": "#25324a",
+        "badge-1": "#0d3b33",
+        "on-badge-1": "#a7f3d0",
+        "badge-2": "#4a2414",
+        "on-badge-2": "#fed7aa",
+        "badge-3": "#1b2f63",
+        "on-badge-3": "#bfdbfe",
+        "badge-4": "#45184d",
+        "on-badge-4": "#f5d0fe"
     },
     "navigations": {
         "primary": "Header",
         "footer": "Footer"
     },
+    "regions": {
+        "sidebar": { "label": "Beside articles and lists, such as a sign-up form or the most read", "max": 5 },
+        "after-content": { "label": "After the article", "max": 5 },
+        "ad-top": { "label": "Top of the page", "group": "Ad placements", "size": "728x90", "max": 3 },
+        "ad-beside": { "label": "Beside the article, wide screens only", "group": "Ad placements", "size": "300x600", "minWidth": 1024, "max": 3 }
+    },
+    "settings": [
+        {
+            "key": "color_scheme",
+            "type": "select",
+            "label": "Colour scheme",
+            "description": "When it follows the reader's system, the footer also lets each reader choose.",
+            "fieldset": "site",
+            "options": { "auto": "Follow the reader's system", "light": "Light", "dark": "Dark" },
+            "default": "auto"
+        },
+        {
+            "key": "use_brand_colour",
+            "type": "boolean",
+            "label": "Use the site's brand colour",
+            "description": "When on, links and buttons take the site's brand colour in place of Zenith's indigo.",
+            "fieldset": "site",
+            "default": false
+        },
+        {
+            "key": "show_name_with_logo",
+            "type": "boolean",
+            "label": "Show the site's name beside the logo",
+            "description": "For a logo that is only a mark.",
+            "fieldset": "site",
+            "default": false
+        },
+        {
+            "key": "featured_image_style",
+            "type": "select",
+            "label": "Featured image",
+            "fieldset": "content",
+            "options": { "beside": "Beside the title", "wide": "Wide, under the title", "hidden": "Hidden" },
+            "default": "beside"
+        },
+        { "key": "show_reading_time", "type": "boolean", "label": "Show reading time", "fieldset": "content", "default": true },
+        { "key": "show_share", "type": "boolean", "label": "Show the share button", "fieldset": "content", "default": true },
+        { "key": "show_author_box", "type": "boolean", "label": "Show the author box", "description": "Under the article, for each writer who has written a bio.", "fieldset": "content", "default": true },
+        { "key": "show_related", "type": "boolean", "label": "Show related posts", "fieldset": "content", "default": true }
+    ],
     "assets": {
         "manifest": "public/build/manifest.json",
         "entries": ["assets/css/theme.css"]

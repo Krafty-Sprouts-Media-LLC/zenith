@@ -1,54 +1,22 @@
 {{--
-    Latest posts: a simple vertical list (lead, then the rest).
-    Home address or the posts page. Page 1 gets lead + featured + feed;
-    later pages get the feed alone.
+    Latest posts, at the home address or the posts page: on page 1 the lead story
+    across the page, then pinned stories and the feed; later pages, the feed alone.
     @since 0.3.0
 --}}
 @extends('theme::layouts.base')
 
 @section('main')
-    <div class="wrap">
-        @if (! $isFront && $page->feed->subject !== null)
-            <h1 class="page-title">{{ $page->feed->subject->title }}</h1>
+    @if (! $isFront)
+        <div class="wrap"><h1 class="page-title">{{ $page->feed->subject?->title ?? __('Latest stories') }}</h1></div>
+    @endif
+    @if ($page->lead === null && $page->featured === [] && $page->feed->items === [])
+        <div class="wrap"><p class="empty">{{ __('Nothing published yet.') }}</p></div>
+    @else
+        @if ($page->lead !== null)
+            <div class="wrap lead-wrap">@include('theme::partials.card', ['item' => $page->lead, 'as' => 'lead', 'level' => 2])</div>
         @endif
-
-        @if ($page->lead === null && $page->featured === [] && $page->feed->items === [])
-            <div class="empty"><p>{{ __('Nothing published yet.') }}</p></div>
-        @else
-            <div class="feed-list">
-                @if ($page->lead !== null)
-                    @include('theme::partials.card', [
-                        'item' => $page->lead,
-                        'context' => 'lead',
-                        'showImage' => true,
-                        'showMeta' => true,
-                        'priority' => true,
-                        'class' => 'lead',
-                        'level' => $isFront ? 2 : 2,
-                    ])
-                @endif
-
-                @foreach ($page->featured as $item)
-                    @include('theme::partials.card', [
-                        'item' => $item,
-                        'context' => 'thumb',
-                        'showImage' => true,
-                        'showMeta' => true,
-                    ])
-                @endforeach
-
-                @foreach ($page->feed->items as $item)
-                    @include('theme::partials.card', [
-                        'item' => $item,
-                        'context' => 'thumb',
-                        'showImage' => true,
-                        'showMeta' => true,
-                    ])
-                    <x-teme::between-items :after="$loop->iteration" :last="$loop->last" />
-                @endforeach
-            </div>
-
-            @include('theme::partials.pagination', ['pagination' => $page->feed->pagination])
+        @if ($page->featured !== [] || $page->feed->items !== [])
+            @include('theme::partials.feed', ['items' => $page->feed->items, 'featured' => $page->featured, 'pagination' => $page->feed->pagination, 'heading' => $isFront ? __('Latest stories') : '', 'level' => $isFront ? 3 : 2])
         @endif
-    </div>
+    @endif
 @endsection
